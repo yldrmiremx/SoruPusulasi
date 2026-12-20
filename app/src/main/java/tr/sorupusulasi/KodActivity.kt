@@ -18,7 +18,7 @@ class KodActivity:Sayfa(){
         findViewById<FrameLayout>(R.id.main).addView(scroll)
         ana.eylem("‹   Setlere dön"){finish()}
         ana.yazi("Birlikte çözün",26,LAC,true)
-        ana.yazi("Kamerayla okut veya ana sayfadaki kod alanına bu kodu yaz. İkiniz de aynı beş soruyu görürsünüz.",16,GRI)
+        ana.yazi("Kamerayla okut veya ana sayfadaki kod alanına bu kodu yaz. İkiniz de aynı altı soruyu görürsünüz.",16,GRI)
         val kart=ana.grup("#FFFFFF")
         kart.yazi(kod,25,MOR,true).gravity=android.view.Gravity.CENTER
         resim=assets.open("qr/$kod.png").use{BitmapFactory.decodeStream(it)}!!

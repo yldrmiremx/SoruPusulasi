@@ -13,7 +13,7 @@ object Oturum {
         require(no in 1..10)
         val banka=Banka.getir(s)
         val ilk=(no-1)*4
-        return banka.slice(ilk until ilk+4)+banka[40+2*(no-1)%10+(no-1)/5]
+        return banka.slice(ilk until ilk+4)+banka[40+2*(no-1)%10+(no-1)/5]+banka[49+no]
     }
     fun net(s:Sinav,d:Int,y:Int):Double = d-y.toDouble()/if(s==Sinav.LGS) 3 else 4
     fun sonuc(s:Sinav,d:Int,y:Int)="%.2f net".format(java.util.Locale.forLanguageTag("tr-TR"),net(s,d,y))

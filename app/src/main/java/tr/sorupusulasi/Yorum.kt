@@ -1,0 +1,35 @@
+package tr.sorupusulasi
+
+// Her sınavda set sırasıyla birer ek akıl yürütme sorusu.
+val yorumlar = listOf(
+    Triple("Bir uygulama her gün 2 puan veriyor. Art arda her üçüncü gün, o günün 2 puanı yerine 7 puan veriliyor. 8 gün aksatmayan Eda kaç puan kazanır?",26,"3. ve 6. gün 7, kalan altı gün 2 puan verir. 14 + 12 = 26."),
+    Triple("Bir robot 0 noktasından başlayıp sırayla 5 adım ileri, 2 adım geri gidiyor. İlk kez 14 noktasına ulaştığı anda toplam kaç ileri adım atmıştır?",20,"Üç tam tur sonunda konumu 9 olur. Dördüncü ileri harekette 14’e ulaşır. 4 × 5 = 20."),
+    Triple("Kare kartlar tek sıra ve kenarları çakışacak şekilde diziliyor. Yan yana 6 kartın oluşturduğu dikdörtgenin çevresi 70 cm ise bir kartın kenarı kaç cm’dir?",5,"Dış çevre 6 + 6 + 1 + 1 = 14 kenar uzunluğudur. 70 / 14 = 5."),
+    Triple("Bir otobüste ilk durakta yolcuların yarısı iniyor, 4 kişi biniyor. İkinci durakta 3 kişi inince 13 kişi kalıyor. Başlangıçta kaç kişi vardı?",24,"İşlemleri tersten uygula. (13 + 3 − 4) × 2 = 24."),
+    Triple("Kırmızı ışık 12, mavi ışık 18 saniyede bir yanıyor. İkisi şimdi birlikte yandı. Sonraki 2 dakikada kaç kez daha birlikte yanar?",3,"EKOK 36 saniyedir. 36, 72 ve 108. saniyelerde birlikte yanarlar."),
+    Triple("Bir öğrenci 4 sınavdan sırasıyla 60, 85, 75 ve 80 aldı. En düşük not yerine telafi notu yazılınca ortalama 82 oldu. Telafi notu kaçtır?",88,"Yeni toplam 328, değişmeyen üç notun toplamı 240. Aradaki fark 88."),
+    Triple("Bir serada her 4 fidandan biri fesleğen. 48 fidanın 6 fesleğeni başka yere taşındı. Geri kalan fesleğenler tüm kalanların kaçta biridir? Birim kesrin paydasını bul.",7,"12 fesleğenin 6 tanesi, 48 fidanın 42 tanesi kalır. 6/42 = 1/7."),
+    Triple("Bir panoda 1’den 30’a kadar numaralı kartlar var. Önce 3’ün, sonra 5’in katları kaldırılıyor. Kaç kart kalır?",16,"10 + 6 − 2 = 14 farklı kart kaldırılır. 30 − 14 = 16."),
+    Triple("Bir şarj cihazı pili ilk 20 dakikada yüzde 10’dan 50’ye çıkarıyor. Sonrasında dakikadaki artış yarıya iniyor. Başlangıçtan yüzde 80’e kadar kaç dakika geçer?",50,"İlk hız dakikada 2 yüzde puanı, ikinci hız 1 puan. 20 + 30 = 50."),
+    Triple("Üç rafta toplam 54 kitap var. İlk raftan ikinciye 4, üçüncüden ikinciye 3 kitap aktarılınca sayılar eşitleniyor. Başta ikinci rafta kaç kitap vardı?",11,"Son durumda her rafta 18 kitap var. İkinci raf 7 kitap aldığı için başta 11 kitaptı."),
+    Triple("Bir güvenlik kodu 1, 2, 3, 4 rakamlarından üçünün tekrarsız yazılmasıyla oluşuyor. Kod çift ve 300’den büyükse kaç olasılık vardır?",6,"Yüzler 3 ise iki farklı son rakam ve iki orta rakam seçimi var. Yüzler 4 ise son rakam 2 ve iki orta rakam seçimi var. Toplam 6."),
+    Triple("Bir kare ağda başlangıçtan hedefe ulaşmak için 3 sağ, 2 yukarı adım gerekiyor. İlk iki adımın ikisi de sağ olamaz. Kaç farklı en kısa yol kalır?",7,"Toplam 10 dizilim var. İlk ikisi sağ olanlarda kalan sağ adım üç konuma yerleşir. 10 − 3 = 7."),
+    Triple("Bir baskı merkezinde A tarifesi 30 TL sabit ve sayfa başına 2 TL, B tarifesi sabit ücret olmadan sayfa başına 5 TL alıyor. A ilk kez kaç sayfada daha ucuz olur?",11,"30 + 2x < 5x için x > 10 olmalı. İlk tam sayı 11."),
+    Triple("Bir parabolün kökleri 2 ve 8, baş katsayısı 1’dir. En küçük değerinin mutlak değeri kaçtır?",9,"Simetri ekseni x = 5. (5 − 2)(5 − 8) = −9, mutlak değer 9."),
+    Triple("Kutuda 3 sarı, 2 lacivert top var. Geri koymadan iki top çekiliyor. Aynı renk gelme olasılığı en sade kesirle yazılırsa pay ve payda toplamı kaçtır?",7,"10 çiftten 3 sarı çift ve 1 lacivert çift var. 4/10 = 2/5, toplam 7."),
+    Triple("Bir dijital sayaç her hamlede değeri üçle çarpıp 2 azaltıyor. 4 ile başlayan sayaç üçüncü hamleden sonra kaçı gösterir?",82,"Sırasıyla 10, 28 ve 82 elde edilir."),
+    Triple("İki pozitif tam sayının çarpımı 180, EBOB’u 6’dır. Toplamları kaçtır?",36,"Sayıları 6a ve 6b yazınca ab = 5. Çarpanlar 1 ve 5 olduğundan 6 + 30 = 36."),
+    Triple("Bir sinema sırasındaki 5 farklı kişi arasından iki kardeş yan yana oturmak istemiyor. Kaç farklı dizilim vardır?",72,"Tüm dizilimler 120. Bitişik oturma sayısı 4! × 2 = 48. Kalan 72."),
+    Triple("Bir kapta 20 litre yüzde 30 tuzlu çözelti var. Yalnız su buharlaşıyor. Tuz oranı yüzde 40 olduğunda kaç litre su kaybolmuştur? Hacim üzerinden hesapla.",5,"Tuz miktarı 6 birimdir. Yeni hacim 6 / 0,4 = 15 litre. Fark 5."),
+    Triple("Bir dizide ilk terim 2 ve ardışık farklar 3, 5, 7 şeklinde ikişer artıyor. Altıncı terim kaçtır?",37,"2 + 3 + 5 + 7 + 9 + 11 = 37."),
+    Triple("Bir arşivde 240 dosyanın önce dörtte biri, ardından kalanların üçte biri taranıyor. Taranmamış kaç dosya kalır?",120,"İlk işlemden sonra 180 kalır. 60 daha taranınca 120 kalır."),
+    Triple("Bir kurumda üç masanın günlük başvuru sayıları 24, 36 ve 42. En yoğun masadan diğer iki masaya bazı başvurular aktarılarak sayılar eşitlenmek isteniyor. 36 başvurulu masadan da aktarım yapılabiliyorsa en az kaç başvuru yer değiştirir?",10,"Ortak sayı 34 olmalı. İlk masaya 2 ve 8 başvuru aktarılır."),
+    Triple("Saat 09.10’da başlayan toplantıda dört sunumun her biri 18 dakika sürüyor. Sunum aralarında 6 dakika mola var. Toplantı 10.00’dan kaç dakika sonra biter?",40,"4 × 18 + 3 × 6 = 90 dakika. Bitiş 10.40."),
+    Triple("Bir depoya her pazartesi 15 kutu geliyor. Pazartesi dâhil beş iş gününün her birinde 2 kutu kullanılıyor. İlk pazartesi teslimattan önce 7 kutu varsa dördüncü cuma sonunda kaç kutu kalır?",27,"Haftalık artış 15 − 10 = 5. Dört hafta sonra 7 + 20 = 27."),
+    Triple("Bir ihale puanında teknik notun yüzde 60’ı ve mali notun yüzde 40’ı kullanılıyor. Teknik not 85, toplam puan 79 ise mali not kaçtır?",70,"Teknik katkı 51. Kalan 28 puan mali notun yüzde 40’ıdır. 28 / 0,4 = 70."),
+    Triple("Bir birimde 18 kişi İngilizce, 12 kişi Almanca biliyor. İki dili de bilen 5, iki dili de bilmeyen 7 kişi varsa yalnız bir dil bilen kaç kişi vardır?",20,"Yalnız İngilizce 13, yalnız Almanca 7. Diğer 7 kişi hesaba girmez."),
+    Triple("Bir dosyaya 1’den itibaren sayfa numarası yazılıyor. Toplam 93 rakam kullanıldıysa son sayfa kaçtır?",51,"İlk 9 sayfa 9 rakam. Kalan 84 rakam 42 iki basamaklı sayı verir. 9 + 42 = 51."),
+    Triple("Bir servis gidişte 60 km/sa, dönüşte aynı yolda 40 km/sa hızla gidiyor. Duraksız yolculuğun ortalama hızı kaç km/sa olur?",48,"Tek yönü 120 km al. Toplam 240 km, süre 2 + 3 = 5 saat. Ortalama 48."),
+    Triple("Bir raporun 3 eş bölümü var. İlk bölümün tamamı, ikincinin yarısı, üçüncünün dörtte biri bitti. Rapor 72 sayfaysa daha kaç sayfa yazılmalıdır?",30,"Her bölüm 24 sayfa. Kalan 0 + 12 + 18 = 30."),
+    Triple("Aynı masada alınan fiş numaraları 101’den başlayıp birer artıyor. Son verilen fiş 145, işlemi biten son fiş 128. Henüz işlemi bitmeyen kaç kişi vardır? Herkes sırada kalmıştır.",17,"129’dan 145’e kadar iki uç dâhil 145 − 129 + 1 = 17.")
+)

@@ -136,7 +136,7 @@ class Calisma:Fragment(){
             "liste"->liste()
             "gecmis"->gecmis()
         }
-        kaydir.post{kaydir.scrollTo(0,0)}
+        if(sayfa!="soru" || yanit.size<=indeks) kaydir.post{kaydir.scrollTo(0,0)}
     }
     private fun ana()=with(alan){
         val sec=grup(yatay=true)
@@ -152,7 +152,7 @@ class Calisma:Fragment(){
         val kart=grup(LAC)
         kart.yazi(sinav.etiket+"   /   SAYISAL",13,MINT,true)
         kart.yazi(if(kalan.isEmpty())"Tüm setler bitti!" else "Mini deneme $no",27,BEYAZ,true)
-        kart.yazi("5 soru  •  Her yanıttan sonra çözüm",15,BEYAZ)
+        kart.yazi("6 soru  •  Her yanıttan sonra çözüm",15,BEYAZ)
         val bar=ProgressBar(alan.context,null,android.R.attr.progressBarStyleHorizontal)
         bar.max=10;bar.progress=10-kalan.size;bar.progressTintList=android.content.res.ColorStateList.valueOf(Color.parseColor(MINT))
         kart.addView(bar,LinearLayout.LayoutParams(-1,dp(18)))
@@ -162,7 +162,7 @@ class Calisma:Fragment(){
         yazi(if(son==null)"Bugün nereden başlamak istersin?" else "Son çalışma   •   ${son.d} doğru   •   ${son.y} yanlış",16,GRI,true)
         eylem("Yanlış defterim   ·   ${tekrar.size} soru","#FFE8CE"){
             if(tekrar.isEmpty())Toast.makeText(context,"Tekrar edilecek yanlışın yok.",Toast.LENGTH_SHORT).show()
-            else{kod=sinav.name+"-Tekrar";sorular=tekrar.take(5);yenile()}
+            else{kod=sinav.name+"-Tekrar";sorular=tekrar.take(6);yenile()}
         }
         eylem("Tüm setler ve QR paylaşımı"){git("liste")}
         eylem("Çalışma geçmişim"){git("gecmis")}

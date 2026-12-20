@@ -42,9 +42,15 @@ object Banka {
         }
         for(i in 1..5){
             val n=10+i*2+s.ordinal*13
+            val fark=i+s.ordinal+1
             val ad=listOf("Kuzey","Çınar","Güneş","Ufuk","Deniz")[i-1]
-            sayi("Veri yorumlama","$ad kütüphanesi • Ödünç alınan kitaplar\n\n               Roman     Bilim\nPazartesi     $n            ${n+6}\nSalı               ${n+8}            ${n-3}\n\nİki günün toplamında roman sayısı bilim kitabı sayısından kaç fazladır?",5,"Roman toplamı ${2*n+8}, bilim toplamı ${2*n+3}. Fark 5.",2,3,8,11)
+            sayi("Veri yorumlama","$ad kütüphanesi • Ödünç alınan kitaplar\n\nPazartesi: $n roman, ${n+6} bilim\nSalı: ${n+3+fark} roman, ${n-3} bilim\n\nİki günün toplamında roman sayısı bilim kitabı sayısından kaç fazladır?",fark,"Roman toplamı ${2*n+3+fark}, bilim toplamı ${2*n+3}. Fark $fark.",2,3,8,11)
             sayi("Mantık","$ad sergisinde $n tablo tek sırada. Bir portrenin solundaki tablo sayısı sağındakinin iki katından ${(n-1)%3} fazla. Portrenin sağında kaç tablo vardır?",(n-1)/3,"Portreyi çıkarınca ${n-1} tablo kalır. Fazlalığı çıkarıp üç eşit paya böleriz.",n/2,n/2+1,n/2+2,n/2-1)
+        }
+        val bas=s.ordinal*10
+        for ((metin,cevap,aciklama) in yorumlar.subList(bas,bas+10)){
+            val adim=maxOf(1,cevap/6)
+            sayi("Akıl yürütme",metin,cevap,aciklama,cevap-adim,cevap+adim,cevap-2*adim,cevap+2*adim)
         }
     }
 }
