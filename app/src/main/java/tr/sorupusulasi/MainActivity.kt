@@ -16,7 +16,9 @@ open class Sayfa:Activity(){
         val root=findViewById<FrameLayout>(R.id.main)
         if(Build.VERSION.SDK_INT>=30){
             window.setDecorFitsSystemWindows(false)
-            window.insetsController?.setSystemBarsAppearance(24,24)
+            val stil=WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            window.insetsController?.setSystemBarsAppearance(stil,stil)
             root.setOnApplyWindowInsetsListener{v,i->
                 val a=i.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
                 v.setPadding(a.left,a.top,a.right,a.bottom);i
@@ -28,9 +30,16 @@ class MainActivity:Sayfa(){
     override fun onCreate(state:Bundle?){
         super.onCreate(state)
         if(state==null) fragmentManager.beginTransaction().replace(R.id.main,Calisma(),"ders").commit()
+        if(Build.VERSION.SDK_INT>=33){
+            onBackInvokedDispatcher.registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT
+            ){ if(!geriDon()) finish() }
+        }
     }
-    override fun onBackPressed(){
-        if((fragmentManager.findFragmentByTag("ders") as? Calisma)?.geri()!=true) super.onBackPressed()
+    private fun geriDon()=(fragmentManager.findFragmentByTag("ders") as? Calisma)?.geri()==true
+    override fun onKeyUp(keyCode:Int,event:KeyEvent):Boolean{
+        if(Build.VERSION.SDK_INT<33 && keyCode==KeyEvent.KEYCODE_BACK && !event.isCanceled && geriDon()) return true
+        return super.onKeyUp(keyCode,event)
     }
 }
 
