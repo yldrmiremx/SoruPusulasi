@@ -1,6 +1,26 @@
 # Soru Pusulası
 
-LGS, YKS (TYT) ve KPSS genel yetenek için çevrimdışı matematik ve mantık çalışması. Her sınavda altışar soruluk 10 set bulunur. 150 metin 14 kalıbın farklı sayısal ve bağlamsal çeşitleridir. 30 ek soru ayrı yazılmıştır. Resmî sınav sorusu veya yerleştirme puanı içermez.
+Soru Pusulası, LGS, YKS (TYT) ve KPSS Genel Yetenek için matematik ve mantık çalışabileceğin bir Android uygulamasıdır. Kısa denemelerle hangi konularda zorlandığını görebilir, yanlışlarını tekrar çözebilir ve takıldığın adımı Türkçe açıklaması için yerel yapay zekâ öğretmenine sorabilirsin.
+
+Her sınavda altışar soruluk 10 set bulunur. Toplam 180 sorunun 150'si 14 kalıbın farklı sayı ve bağlamlarla hazırlanmış çeşitleridir. 30 akıl yürütme sorusu ayrıca yazılmıştır. Sorular alıştırma amaçlıdır. Uygulama resmî sınav veya yerleştirme puanı hesaplamaz.
+
+## İlk çalışma nasıl yapılır?
+
+1. Ana ekranda **LGS**, **YKS** veya **KPSS** seç. **Denemeye başla** ile altı soruluk bir set aç.
+2. Önce soruyu kendin çöz. Başlamakta zorlanırsan **İpucu al** ile konuya uygun bir yöntem gör. Örneğin oran sorularında önce bir payın değerini bulmayı deneyebilirsin.
+3. Bir şık seçtiğinde doğru yanıt ve kayıtlı çözüm açılır. **Yapay zekâ öğretmenine sor** ile aynı çözümü farklı ifadelerle okuyabilirsin. Öğretmen kurulumu aşağıda anlatılıyor.
+4. Son sorudan sonra **Sonucumu gör** düğmesine dokun. Yanlışın varsa **Tekrar önerisi** o turda en çok hata yaptığın konuyu ve bir çalışma ipucunu gösterir.
+5. **Yanlışlarımı çalış** ile eksiklerini tekrar et. Daha sonra ana ekrandan **Çalışma geçmişim** bölümünü açarak tamamladığın turları karşılaştır.
+
+**Net hesabı** LGS için doğru sayısından yanlış sayısının üçte birini, YKS ve KPSS için dörtte birini çıkarır. Örneğin 5 doğru ve 1 yanlış LGS'de 4,67 net, YKS ve KPSS'de 4,75 net eder. Öğretmenin ürettiği metin puanlamayı değiştirmez.
+
+## Öğretmene kendi sorunu yaz
+
+Ana ekranda **Öğretmene sor · Kendi sorunu yaz** düğmesine dokun. En fazla 1.200 karakterlik sorunu yazıp **Gönder** seçeneğini kullan. Yanıt oluşturuldukça ekranda görünür. **Yeni soru** ile bağımsız bir soru daha sorabilirsin. Önceki mesajlar modele gönderilmediği için her soruda gerekli bilgileri yeniden belirt.
+
+Örneğin “12 × 7 kaç eder? Çarpımı iki parçaya ayırarak göster.” diye sorabilirsin. Sonucu 10 × 7 + 2 × 7 = 70 + 14 = 84 işlemiyle kontrol edebilirsin. Serbest sorular günlük hedefe veya deneme sonucuna eklenmez.
+
+Deneme sorularında uygulama modele konuyu, kayıtlı çözümü ve doğru sonucu verir. Açıklamadaki sayıları ve son değeri kayıtlı bilgilerle karşılaştırır. Denetim başarısız olursa kayıtlı çözüm gösterilir. Bu kontrol tüm mantık hatalarını yakalayamaz. Serbest sorularda cevap anahtarı yoktur. Özellikle işlem adımlarını kendin de doğrula.
 
 ## Günlük hedef ve konu tekrarı
 
@@ -8,9 +28,51 @@ Ana sayfada her sınav için ayrı hedef belirleyebilirsin. **Hedefi değiştir*
 
 **Yanlış defterim** ekranı, seçili sınavın henüz düzeltilmemiş yanlışlarını konuya göre gruplar. En çok yanlışın kalan konu ilk sıradadır. Tek konu seçebilir veya **Karma tekrar** ile konulardan sırayla birer soru alabilirsin. Her tur en fazla altı sorudur. Turun sonunda doğru çözdüğün sorular defterden çıkar. Tekrarlar ana sayfadaki 10 setlik ilerlemeyi değiştirmez.
 
-## Çalıştırma
+## Android uygulamasını çalıştırma
 
-Android Studio'da bu klasörü açın. SDK 37, Gradle 9.6 ve Android Studio'nun JBR 25 ortamı ile hazırlanan projede Gradle eşitlemesinden sonra app ve Android 9 veya üzeri bir cihaz seçip Run düğmesine basın. Windows için alternatif derleme komutu `gradlew.bat :app:assembleDebug`. APK çıktısı `app/build/outputs/apk/debug/app-debug.apk`. Uygulama için internet, üyelik veya Python gerekmez.
+Android Studio'da `settings.gradle.kts` dosyasının bulunduğu klasörü aç. Android SDK 37'yi kur ve Gradle eşitlemesini tamamla. Proje Gradle 9.6 kullanır. **app** yapılandırmasını ve Android 9 veya üzeri bir emülatör ya da cihaz seçip **Run** düğmesine bas.
+
+Windows PowerShell'de proje klasöründen APK oluşturmak için aşağıdaki komutu çalıştır.
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+Çıktı dosyası `app/build/outputs/apk/debug/app-debug.apk` konumundadır. İlk derlemede bağımlılıkların indirilmesi gerekebilir. Denemeler, ipuçları, kayıtlı çözümler, hedefler ve yanlış defteri kurulumdan sonra çevrimdışı çalışır.
+
+## Yerel öğretmeni kurma (Windows ve Android emülatörü)
+
+Öğretmen isteğe bağlıdır. **Model bilgisayarda çalışır ve APK'ya dahil değildir.** Bilgisayarda [Ollama](https://ollama.com/download/windows) ve Android SDK Platform-Tools bulunmalıdır. İlk model indirmesi yaklaşık 1,4 GB veri kullanır.
+
+1. Ollama'yı aç. PowerShell'de aşağıdaki komutlarla modeli indir ve listede bulunduğunu doğrula.
+
+   ```powershell
+   ollama pull qwen3:1.7b
+   ollama list
+   ```
+
+2. Android Studio'dan tek bir emülatör başlat ve **Run** ile uygulamayı yükle.
+3. Proje klasöründeki [OgretmeniBaslat.cmd](OgretmeniBaslat.cmd) dosyasına çift tıkla. Betik varsayılan Windows kurulum yollarını kullanır. Ollama'yı kontrol eder, modelin varlığını doğrular, ADB bağlantısını kurar ve uygulamayı açar. Emülatör yeniden başladığında bu adımı tekrarla.
+4. **Kendi sorunu yaz** alanında “12 × 7 kaç eder?” sorusunu dene. İlk yanıt model belleğe yüklenirken gecikebilir.
+
+### Bağlantı sorunlarını giderme
+
+Uygulama emülatörün `127.0.0.1:11434` adresine istek gönderir. ADB bu isteği bilgisayardaki Ollama'ya iletir. SDK farklı bir konumdaysa aşağıdaki yolu değiştir. Birden fazla cihaz bağlıysa `-e` yerine `-s emulator-5554` gibi listede gördüğün cihaz kimliğini kullan.
+
+```powershell
+$adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
+& $adb devices
+Invoke-RestMethod http://127.0.0.1:11434/api/tags
+& $adb -e reverse tcp:11434 tcp:11434
+& $adb -e reverse --list
+```
+
+- Cihaz listesi boşsa emülatörün açılmasını bekle. Durumun `device` olduğunu kontrol et.
+- Model listesi açılmıyorsa Ollama'yı başlat. 11434 portu zaten kullanılıyorsa ikinci bir sunucu başlatmadan önce çalışan servisi kontrol et.
+- Listede `qwen3:1.7b` yoksa indirme komutunu tekrar çalıştır. Yönlendirme listesinde `tcp:11434 tcp:11434` görünmelidir.
+- Çalışma sonunda bağlantıyı kaldırmak için `& $adb -e reverse --remove tcp:11434` komutunu kullan.
+
+**Gizlilik** — Öğretmene yazdığın metin bilgisayardaki Ollama servisine iletilir. Kişisel bilgi paylaşma. Uygulama model yanıtlarını çalışma geçmişine kaydetmez. Bu kurulumda bilgisayarı yerel ağa açman veya bir bulut API anahtarı girmen gerekmez.
 
 ## Sunumda dene
 

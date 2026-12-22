@@ -167,6 +167,7 @@ class Calisma:Fragment(){
         kart.addView(bar,LinearLayout.LayoutParams(-1,dp(18)))
         kart.yazi("${10-kalan.size} / 10 set tamamlandı",14,MINT)
         kart.eylem(if(kalan.isEmpty())"Baştan çöz   →" else "Denemeye başla   →",MINT){basla(no)}
+        eylem("Öğretmene sor  ·  Kendi sorunu yaz",MOR,BEYAZ){ kendiSorun(context) }
         val son=kayit.firstOrNull()
         yazi(if(son==null)"Bugün nereden başlamak istersin?" else "Son çalışma   •   ${son.d} doğru   •   ${son.y} yanlış",16,GRI,true)
         gunlukHedef(kayit)
@@ -254,10 +255,19 @@ class Calisma:Fragment(){
                 if(yanit.size==indeks){yanit.add(v);ciz()}
             }.apply{gravity=Gravity.START or Gravity.CENTER_VERTICAL;isClickable=cevap==null}
         }
-        if(cevap!=null){
+        if(cevap==null){
+            alan.eylem("İpucu al",MINT){
+                android.app.AlertDialog.Builder(alan.context)
+                    .setTitle(q.konu).setMessage(ipucu(q.konu))
+                    .setPositiveButton("Soruyu çöz",null).show()
+            }
+        }else{
             val kart=alan.grup(if(cevap==q.cevap)MINT else "#FFE9D3")
             kart.yazi(if(cevap==q.cevap)"Doğru!" else "Doğru yanıt • ${q.cevap}",17,LAC,true)
             kart.yazi(q.cozum)
+            alan.eylem("Yapay zekâ öğretmenine sor",MOR,BEYAZ){
+                ogretmen(alan.context,q,cevap)
+            }
             alan.eylem(if(indeks==sorular.lastIndex)"Sonucumu gör" else "Sonraki soru   →",LAC,BEYAZ){
                 if(indeks==sorular.lastIndex){db.bitir(kod,sorular,yanit);git("sonuc")}
                 else{indeks++;ciz()}
@@ -275,6 +285,14 @@ class Calisma:Fragment(){
         alan.yazi("Her ${if(sinav==Sinav.LGS)3 else 4} yanlış 1 doğruyu götürür. Bu bir alıştırma netidir.",14,GRI)
         if (y > 0) alan.eylem("Yanlışlarımı çalış", "#FFE8CE") { git("defter") }
         alan.eylem("Yeni çalışma",MOR,BEYAZ){git("ana")}
+        val hatalar=sorular.filterIndexed{i,q->yanit[i]!=q.cevap}
+            .groupingBy{it.konu}.eachCount().entries.sortedByDescending{it.value}
+        if(hatalar.isNotEmpty()){
+            val analiz=alan.grup(MINT)
+            analiz.yazi("Tekrar önerisi",17,LAC,true)
+            analiz.yazi(hatalar.joinToString("  •  "){"${it.key} (${it.value} yanlış)"})
+            analiz.yazi("Önce ${hatalar.first().key} konusunu çalış. "+ipucu(hatalar.first().key))
+        }
         sorular.forEachIndexed{i,q->
             val kart=alan.grup(BEYAZ)
             kart.yazi("${i+1} • ${q.konu}   ${if(yanit[i]==q.cevap)"✓" else "✕"}",16,YESIL,true)

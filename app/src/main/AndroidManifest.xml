@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
- <application android:label="Soru Pusulası" android:icon="@drawable/pusula" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+ <uses-permission android:name="android.permission.INTERNET"/>
+ <application android:networkSecurityConfig="@xml/yerel_ag" android:label="Soru Pusulası" android:icon="@drawable/pusula" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
   <activity android:name=".KodActivity" android:exported="false"/>
   <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
