@@ -143,6 +143,7 @@ class Calisma:Fragment(){
             "soru"->soru()
             "sonuc"->sonuc()
             "liste"->liste()
+            "defter"->defter()
             "gecmis"->gecmis()
         }
         if(sayfa!="soru" || yanit.size<=indeks) kaydir.post{kaydir.scrollTo(0,0)}
@@ -156,8 +157,7 @@ class Calisma:Fragment(){
         val tum=kayit.map{it.kod}.toSet()
         val kalan=(1..10).filter{Oturum.kod(sinav,it) !in tum}
         val no=kalan.firstOrNull()?:1
-        val yanlis=db.hatalar()
-        val tekrar=Banka.getir(sinav).filter{it.id in yanlis}
+        val hataSayisi = Oturum.konular(sinav, db.hatalar()).sumOf { it.size }
         val kart=grup(LAC)
         kart.yazi(sinav.etiket+"   /   SAYISAL",13,MINT,true)
         kart.yazi(if(kalan.isEmpty())"Tüm setler bitti!" else "Mini deneme $no",27,BEYAZ,true)
@@ -169,10 +169,8 @@ class Calisma:Fragment(){
         kart.eylem(if(kalan.isEmpty())"Baştan çöz   →" else "Denemeye başla   →",MINT){basla(no)}
         val son=kayit.firstOrNull()
         yazi(if(son==null)"Bugün nereden başlamak istersin?" else "Son çalışma   •   ${son.d} doğru   •   ${son.y} yanlış",16,GRI,true)
-        eylem("Yanlış defterim   ·   ${tekrar.size} soru","#FFE8CE"){
-            if(tekrar.isEmpty())Toast.makeText(context,"Tekrar edilecek yanlışın yok.",Toast.LENGTH_SHORT).show()
-            else{kod=sinav.name+"-Tekrar";sorular=tekrar.take(6);yenile()}
-        }
+        gunlukHedef(kayit)
+        eylem("Yanlış defterim   ·   ${hataSayisi} soru","#FFE8CE"){ git("defter") }
         eylem("Tüm setler ve QR paylaşımı"){git("liste")}
         eylem("Çalışma geçmişim"){git("gecmis")}
         yazi("Arkadaşının denemesini aç",16,LAC,true)
@@ -185,6 +183,55 @@ class Calisma:Fragment(){
         }
         Unit
     }
+    private fun gunlukHedef(kayit: List<Kayit.Sonuc>) {
+        val anahtar = "hedef-" + sinav.name
+        val hedef = tercih.getInt(anahtar, 12)
+        val simdi = System.currentTimeMillis()
+        val bolge = java.time.ZoneId.systemDefault()
+        val sayi = kayit.filter { Oturum.bugun(it.zaman, simdi, bolge) }.sumOf { it.d + it.y }
+        val kart = alan.grup(BEYAZ)
+        kart.yazi("Bugün  ·  ${sinav.name}     $sayi / $hedef soru", 17, LAC, true)
+        val bar = ProgressBar(alan.context, null, android.R.attr.progressBarStyleHorizontal)
+        bar.max = hedef
+        bar.progress = sayi.coerceAtMost(hedef)
+        bar.progressTintList = android.content.res.ColorStateList.valueOf(Color.parseColor(YESIL))
+        kart.addView(bar, LinearLayout.LayoutParams(-1, alan.dp(16)))
+        kart.yazi(if (sayi >= hedef) "Günlük hedefini tamamladın!" else "Hedefine ${hedef-sayi} soru kaldı.", 15, YESIL, true)
+        kart.eylem("Hedefi değiştir", "#E3EAF4") {
+            val secenekler = listOf(6, 12, 18, 30)
+            val adlar = secenekler.map { "$it soru" }.toTypedArray()
+            AlertDialog.Builder(activity!!).setTitle("${sinav.name} günlük hedefi")
+                .setSingleChoiceItems(adlar, secenekler.indexOf(hedef)) { pencere, i ->
+                    tercih.edit().putInt(anahtar, secenekler[i]).apply()
+                    pencere.dismiss()
+                    ciz()
+                }.setNegativeButton("Vazgeç", null).show()
+        }
+    }
+
+    private fun defter() {
+        val gruplar = Oturum.konular(sinav, db.hatalar())
+        alan.yazi("Yanlış defterim  ·  ${sinav.name}", 23, LAC, true)
+        if (gruplar.isEmpty()) {
+            alan.yazi("Tekrar edilecek yanlışın yok. Tamamladığın denemelerdeki yanlışlar burada görünecek.")
+            return
+        }
+        fun tekrar(ad: String, liste: List<Soru>) {
+            kod = "${sinav.name}-Tekrar · $ad"
+            sorular = liste.take(6)
+            yenile()
+        }
+        val karma = Oturum.karma(gruplar)
+        alan.yazi("Konular en çok yanlışın kalandan başlayarak sıralanır. Turu tamamladığında doğru çözdüklerin defterden çıkar.", 15, GRI)
+        alan.eylem("Karma tekrar  ·  ${karma.size} soru", MOR, BEYAZ) { tekrar("Karma", karma) }
+        for (grup in gruplar) {
+            val konu = grup.first().konu
+            val kart = alan.grup(BEYAZ)
+            kart.yazi("$konu  ·  ${grup.size} yanlış", 17, LAC, true)
+            kart.eylem("${minOf(6, grup.size)} soru çöz   →", MINT) { tekrar(konu, grup) }
+        }
+    }
+
     private fun liste(){
         alan.yazi("Deneme seç",24,LAC,true)
         val biten=db.gecmis(sinav).map{it.kod}.toSet()
@@ -226,6 +273,7 @@ class Calisma:Fragment(){
         k.yazi(Oturum.sonuc(sinav,d,y),32,BEYAZ,true)
         k.yazi("$d doğru   /   $y yanlış",17,BEYAZ)
         alan.yazi("Her ${if(sinav==Sinav.LGS)3 else 4} yanlış 1 doğruyu götürür. Bu bir alıştırma netidir.",14,GRI)
+        if (y > 0) alan.eylem("Yanlışlarımı çalış", "#FFE8CE") { git("defter") }
         alan.eylem("Yeni çalışma",MOR,BEYAZ){git("ana")}
         sorular.forEachIndexed{i,q->
             val kart=alan.grup(BEYAZ)

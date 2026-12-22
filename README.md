@@ -2,6 +2,12 @@
 
 LGS, YKS (TYT) ve KPSS genel yetenek için çevrimdışı matematik ve mantık çalışması. Her sınavda altışar soruluk 10 set bulunur. 150 metin 14 kalıbın farklı sayısal ve bağlamsal çeşitleridir. 30 ek soru ayrı yazılmıştır. Resmî sınav sorusu veya yerleştirme puanı içermez.
 
+## Günlük hedef ve konu tekrarı
+
+Ana sayfada her sınav için ayrı hedef belirleyebilirsin. **Hedefi değiştir** ile 6, 12, 18 veya 30 soru seç. Başlangıç hedefi 12 sorudur. Sayaç, cihazın yerel tarihine göre bugün tamamladığın denemelerdeki ve tekrar turlarındaki tüm cevapları sayar. Aynı soruyu tekrar çözmek de hedefe katkı sağlar. Yarım bırakılan turlar kaydedilmez.
+
+**Yanlış defterim** ekranı, seçili sınavın henüz düzeltilmemiş yanlışlarını konuya göre gruplar. En çok yanlışın kalan konu ilk sıradadır. Tek konu seçebilir veya **Karma tekrar** ile konulardan sırayla birer soru alabilirsin. Her tur en fazla altı sorudur. Turun sonunda doğru çözdüğün sorular defterden çıkar. Tekrarlar ana sayfadaki 10 setlik ilerlemeyi değiştirmez.
+
 ## Çalıştırma
 
 Android Studio'da bu klasörü açın. SDK 37, Gradle 9.6 ve Android Studio'nun JBR 25 ortamı ile hazırlanan projede Gradle eşitlemesinden sonra app ve Android 9 veya üzeri bir cihaz seçip Run düğmesine basın. Windows için alternatif derleme komutu `gradlew.bat :app:assembleDebug`. APK çıktısı `app/build/outputs/apk/debug/app-debug.apk`. Uygulama için internet, üyelik veya Python gerekmez.
@@ -10,7 +16,7 @@ Android Studio'da bu klasörü açın. SDK 37, Gradle 9.6 ve Android Studio'nun 
 
 1. LGS seçip ilk denemeye gir. İlk soruda 40 doğru yanıttır. Bilerek farklı yanıt seçip çözümü göster.
 2. Altı soruyu tamamla ve sonuç ekranını aç. Yalnız tamamlanan setler kaydedilir.
-3. Ana sayfadan yanlış defterini aç. En fazla altı hatayı tekrar çöz. Doğru yanıtlananlar tekrar tamamlandığında silinir.
+3. Sonuç ekranında **Yanlışlarımı çalış** düğmesine dokun. Bir konu seç veya karma tekrar başlat. Doğru yanıtlananlar tekrar tamamlandığında silinir.
 4. Geçmişte set başına doğru, yanlış ve neti göster. Ortalama doğruluk, tekrarlar dahil her oturumun yüzdesinin aritmetik ortalamasıdır.
 5. Tüm setlerden YKS-3 kodunu seçip QR görselini kaydet. Başka bir cihazda aynı uygulama varsa uygun QR okuyucuyla bağlantıyı aç veya YKS-3 kodunu elle gir. Uygulama içinde kamera tarayıcısı yoktur.
 
@@ -30,6 +36,6 @@ Kaynaklar app/src/main/java/tr/sorupusulasi içindedir. Çözüm geçmişi ve ya
 
 ## Testler
 
-Kotlin/JVM ile Banka.kt, Oturum.kt, Yorum.kt ve tests/Kontrol.kt dosyalarını birlikte derleyip tr.sorupusulasi.KontrolKt sınıfını çalıştırın. Test, kimlikleri, metin tekrarlarını, seçenek sayılarını, doğru yanıtın seçeneklerde bir kez geçtiğini, örnek netleri ve kodları denetler. Her çözümün matematiksel doğruluğunu tek başına kanıtlamaz.
+Kotlin/JVM ile Banka.kt, Oturum.kt, Yorum.kt ve tests/Kontrol.kt dosyalarını birlikte derleyip tr.sorupusulasi.KontrolKt sınıfını çalıştırın. Test, kimlikleri, metin tekrarlarını, seçenek sayılarını, doğru yanıtın seçeneklerde bir kez geçtiğini, örnek netleri, kodları, konu gruplarını, karma tekrarı ve yerel gün sınırlarını denetler. Her çözümün matematiksel doğruluğunu tek başına kanıtlamaz.
 
 tests/kodlar.py geliştirme sırasında OpenCV ile 30 sabit QR dosyası üretir ve her birinin geri okunan adresini doğrular. Sadece set kimliğini paylaşır, öğrencinin sonuçlarını taşımaz.

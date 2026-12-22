@@ -17,4 +17,23 @@ object Oturum {
     }
     fun net(s:Sinav,d:Int,y:Int):Double = d-y.toDouble()/if(s==Sinav.LGS) 3 else 4
     fun sonuc(s:Sinav,d:Int,y:Int)="%.2f net".format(java.util.Locale.forLanguageTag("tr-TR"),net(s,d,y))
+
+    fun konular(s: Sinav, hatalar: Set<String>): List<List<Soru>> =
+        Banka.getir(s).filter { it.id in hatalar }
+            .groupBy { it.konu }.values.sortedByDescending { it.size }
+
+    // Her konudan sırayla bir soru alarak en fazla altı soruluk tur hazırla.
+    fun karma(gruplar: List<List<Soru>>): List<Soru> = buildList {
+        for (i in 0 until 6) {
+            for (grup in gruplar) {
+                if (i < grup.size) add(grup[i])
+                if (size == 6) return@buildList
+            }
+        }
+    }
+
+    fun bugun(zaman: Long, simdi: Long, bolge: java.time.ZoneId): Boolean {
+        fun gun(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(bolge).toLocalDate()
+        return gun(zaman) == gun(simdi)
+    }
 }
