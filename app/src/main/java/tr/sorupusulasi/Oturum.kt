@@ -36,4 +36,14 @@ object Oturum {
         fun gun(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(bolge).toLocalDate()
         return gun(zaman) == gun(simdi)
     }
+
+    fun hafta(kayitlar: List<Pair<Long, Int>>, simdi: Long, bolge: java.time.ZoneId): List<Pair<java.time.LocalDate, Int>> {
+        fun gun(ms: Long) = java.time.Instant.ofEpochMilli(ms).atZone(bolge).toLocalDate()
+        val tarih = gun(simdi)
+        val toplam = kayitlar.groupBy { gun(it.first) }.mapValues { (_, liste) -> liste.sumOf { it.second } }
+        return (6L downTo 0L).map {
+            val g = tarih.minusDays(it)
+            g to (toplam[g] ?: 0)
+        }
+    }
 }

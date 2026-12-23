@@ -1,63 +1,91 @@
-# Soru Pusulası
+# Soru Pusulası 1.1
 
-Soru Pusulası, LGS, YKS (TYT) ve KPSS Genel Yetenek için matematik ve mantık çalışabileceğin bir Android uygulamasıdır. Kısa denemelerle hangi konularda zorlandığını görebilir, yanlışlarını tekrar çözebilir ve takıldığın adımı Türkçe açıklaması için yerel yapay zekâ öğretmenine sorabilirsin.
+**LGS, YKS ve KPSS için altı soruluk denemeler, adım adım çözümler ve kişisel tekrar listeleri sunan bir Android uygulaması.** Bir turu tamamlayınca netini görür, yanlışlarını konuya göre çalışır ve son yedi gündeki ilerlemeni takip edersin.
 
-Her sınavda altışar soruluk 10 set bulunur. Toplam 180 sorunun 150'si 14 kalıbın farklı sayı ve bağlamlarla hazırlanmış çeşitleridir. 30 akıl yürütme sorusu ayrıca yazılmıştır. Sorular alıştırma amaçlıdır. Uygulama resmî sınav veya yerleştirme puanı hesaplamaz.
+**Kotlin** · **Android Studio** · **SQLite** · **Android 9 ve üzeri**
 
-## İlk çalışma nasıl yapılır?
+[Kurulum](#kurulum) · [İlk deneme](#ilk-deneme) · [Öğretmene Sor](#öğretmene-sor) · [Kaynak kod](#kaynak-kod) · [Teknik sorular ve demo](SUNUM.md)
 
-1. Ana ekranda **LGS**, **YKS** veya **KPSS** seç. **Denemeye başla** ile altı soruluk bir set aç.
-2. Önce soruyu kendin çöz. Başlamakta zorlanırsan **İpucu al** ile konuya uygun bir yöntem gör. Örneğin oran sorularında önce bir payın değerini bulmayı deneyebilirsin.
-3. Bir şık seçtiğinde doğru yanıt ve kayıtlı çözüm açılır. **Yapay zekâ öğretmenine sor** ile aynı çözümü farklı ifadelerle okuyabilirsin. Öğretmen kurulumu aşağıda anlatılıyor.
-4. Son sorudan sonra **Sonucumu gör** düğmesine dokun. Yanlışın varsa **Tekrar önerisi** o turda en çok hata yaptığın konuyu ve bir çalışma ipucunu gösterir.
-5. **Yanlışlarımı çalış** ile eksiklerini tekrar et. Daha sonra ana ekrandan **Çalışma geçmişim** bölümünü açarak tamamladığın turları karşılaştır.
+| Sınav | İçerik | Set | Soru | Alıştırma neti |
+|---|---|---:|---:|---|
+| LGS | Matematik ve mantık | 10 | 60 | Doğru − yanlış / 3 |
+| YKS | TYT sayısal alıştırmaları | 10 | 60 | Doğru − yanlış / 4 |
+| KPSS | Genel Yetenek | 10 | 60 | Doğru − yanlış / 4 |
 
-**Net hesabı** LGS için doğru sayısından yanlış sayısının üçte birini, YKS ve KPSS için dörtte birini çıkarır. Örneğin 5 doğru ve 1 yanlış LGS'de 4,67 net, YKS ve KPSS'de 4,75 net eder. Öğretmenin ürettiği metin puanlamayı değiştirmez.
+180 sorunun 150’si 14 kalıbın farklı sayı ve bağlamlarla oluşturulan çeşitleri, 30’u ayrı yazılmış akıl yürütme sorularıdır. Uygulama resmî sınav puanı hesaplamaz.
 
-## Öğretmene kendi sorunu yaz
+## Kurulum
 
-Ana ekranda **Öğretmene sor · Kendi sorunu yaz** düğmesine dokun. En fazla 1.200 karakterlik sorunu yazıp **Gönder** seçeneğini kullan. Yanıt oluşturuldukça ekranda görünür. **Yeni soru** ile bağımsız bir soru daha sorabilirsin. Önceki mesajlar modele gönderilmediği için her soruda gerekli bilgileri yeniden belirt.
+### Android Studio ile açma
 
-Örneğin “12 × 7 kaç eder? Çarpımı iki parçaya ayırarak göster.” diye sorabilirsin. Sonucu 10 × 7 + 2 × 7 = 70 + 14 = 84 işlemiyle kontrol edebilirsin. Serbest sorular günlük hedefe veya deneme sonucuna eklenmez.
+1. GitHub’da **Code → Download ZIP** seç. ZIP’e sağ tıklayıp **Tümünü ayıkla**. Alternatif olarak Android Studio’da **Get from VCS** ile `https://github.com/yldrmiremx/SoruPusulasi.git` adresini kullan.
+2. Android Studio’da **File → Open** ile **`settings.gradle.kts`, `gradlew.bat` ve `app` klasörünü birlikte gördüğün proje kökünü** seç. ZIP’i açınca iç içe iki klasör oluştuysa içtekini aç.
+3. **Tools → SDK Manager** bölümünde Android SDK Platform 37 ve Android SDK Platform-Tools bileşenlerini kontrol et. İlk Gradle eşitlemesinde internet gerekir. Proje Gradle Wrapper 9.6.0, Android Gradle Plugin 9.4.1 ve Gradle için JDK 25 kullanır.
+4. **Tools → Device Manager → Create Virtual Device** ile bir telefon seç. Android 9 (API 28) veya daha yeni bir sistem görüntüsü kullan. Örneğin **Medium Phone / API 37** ile başlayabilirsin.
+5. Gradle eşitlemesi tamamlanınca üst çubukta **app** yapılandırmasını ve cihazı seç. Yeşil **▶ Run** düğmesine bas. Ana ekranda LGS, YKS ve KPSS sekmeleri görünür.
 
-Deneme sorularında uygulama modele konuyu, kayıtlı çözümü ve doğru sonucu verir. Açıklamadaki sayıları ve son değeri kayıtlı bilgilerle karşılaştırır. Denetim başarısız olursa kayıtlı çözüm gösterilir. Bu kontrol tüm mantık hatalarını yakalayamaz. Serbest sorularda cevap anahtarı yoktur. Özellikle işlem adımlarını kendin de doğrula.
+> İlk denemeyi hemen açabilirsin. Ollama kurulumu yalnızca bilgisayardaki yapay zekâ modelinden açıklama almak için gerekir.
 
-## Günlük hedef ve konu tekrarı
+<details>
+<summary>Windows’ta komutla APK oluşturma</summary>
 
-Ana sayfada her sınav için ayrı hedef belirleyebilirsin. **Hedefi değiştir** ile 6, 12, 18 veya 30 soru seç. Başlangıç hedefi 12 sorudur. Sayaç, cihazın yerel tarihine göre bugün tamamladığın denemelerdeki ve tekrar turlarındaki tüm cevapları sayar. Aynı soruyu tekrar çözmek de hedefe katkı sağlar. Yarım bırakılan turlar kaydedilmez.
-
-**Yanlış defterim** ekranı, seçili sınavın henüz düzeltilmemiş yanlışlarını konuya göre gruplar. En çok yanlışın kalan konu ilk sıradadır. Tek konu seçebilir veya **Karma tekrar** ile konulardan sırayla birer soru alabilirsin. Her tur en fazla altı sorudur. Turun sonunda doğru çözdüğün sorular defterden çıkar. Tekrarlar ana sayfadaki 10 setlik ilerlemeyi değiştirmez.
-
-## Android uygulamasını çalıştırma
-
-Android Studio'da `settings.gradle.kts` dosyasının bulunduğu klasörü aç. Android SDK 37'yi kur ve Gradle eşitlemesini tamamla. Proje Gradle 9.6 kullanır. **app** yapılandırmasını ve Android 9 veya üzeri bir emülatör ya da cihaz seçip **Run** düğmesine bas.
-
-Windows PowerShell'de proje klasöründen APK oluşturmak için aşağıdaki komutu çalıştır.
+Proje kökünde PowerShell aç. JDK ve Android SDK yollarının yapılandırılmış olduğundan emin ol.
 
 ```powershell
 .\gradlew.bat :app:assembleDebug
 ```
 
-Çıktı dosyası `app/build/outputs/apk/debug/app-debug.apk` konumundadır. İlk derlemede bağımlılıkların indirilmesi gerekebilir. Denemeler, ipuçları, kayıtlı çözümler, hedefler ve yanlış defteri kurulumdan sonra çevrimdışı çalışır.
+Çıktı `app/build/outputs/apk/debug/app-debug.apk` konumundadır. Gradle Wrapper depoda yer alır. Ayrıca Gradle kurman gerekmez.
 
-## Yerel öğretmeni kurma (Windows ve Android emülatörü)
+</details>
 
-Öğretmen isteğe bağlıdır. **Model bilgisayarda çalışır ve APK'ya dahil değildir.** Bilgisayarda [Ollama](https://ollama.com/download/windows) ve Android SDK Platform-Tools bulunmalıdır. İlk model indirmesi yaklaşık 1,4 GB veri kullanır.
+## İlk deneme
 
-1. Ollama'yı aç. PowerShell'de aşağıdaki komutlarla modeli indir ve listede bulunduğunu doğrula.
+1. **LGS → Tüm setler ve QR paylaşımı → LGS-1** yolunu izle. İlk soruda **İpucu al** ile oran yöntemini gör.
+2. **Favorilere ekle** düğmesine dokun ve bir şık seç. Beyaz ve mavi boncuk sayıları arasındaki 10 boncukluk fark iki paya karşılık gelir. Bir pay 5, sekiz pay **40** boncuk eder.
+3. Altı soruyu tamamlayıp **Sonucumu gör** düğmesine bas. Örneğin beş doğru ve bir yanlış, LGS’de 4,67 net, YKS ve KPSS’de 4,75 net verir.
+4. Ana sayfadan **Son 7 gün** ile bugün çözdüğün soruları, **Favoriler** ile işaretlediğin soruyu kontrol et.
+
+### Çalışma araçları
+
+| Araç | Nasıl çalışır? |
+|---|---|
+| Yanlış defterim | Yanlışları konulara ayırır. Tek konudan veya karma turdan en fazla altı soru çözülebilir. Tamamlanan turda doğru çözülenler defterden çıkar. |
+| Favoriler | Her sınav için yıldızlı soruları ayrı tutar. Tek soru ya da rastgele bir tur açabilirsin. Doğru çözdüğün favori, yıldızı kaldırana kadar kalır. |
+| Günlük hedef | Her sınav için 6, 12, 18 veya 30 soru seçebilirsin. Başlangıç hedefi 12’dir. Yalnızca tamamlanan turlar sayılır. Tekrarlar hedefe katkı sağlar. |
+| Son 7 gün | Bugün ve önceki altı gün için tamamlanan turlardaki soru sayılarını ve aktif günleri gösterir. Yarım turlar ve öğretmene yazılan sorular sayılmaz. |
+| QR paylaşımı | Aynı seti paylaşmak için QR görselini kaydet veya kodu gönder. Alıcı ana ekranda örneğin `YKS-3` kodunu girebilir. QR yalnızca set bağlantısını içerir. Uygulamada kamera tarayıcısı yoktur. |
+
+## Öğretmene Sor
+
+Ana ekranda **Öğretmene sor · Kendi sorunu yaz** düğmesine bas. En fazla 1.200 karakter yazabilir veya bir örnek seçebilirsin.
+
+| Örnek | Beklenen işlem |
+|---|---|
+| `120’nin %25’i kaçtır?` | Cihaz önce 25 ÷ 100 = 0,25, ardından 120 × 0,25 = 30 adımlarını gösterir. |
+| `3x + 6 = 21` | Cihaz her iki taraftan 6 çıkarır ve kalan 15’i 3’e bölerek x = 5 sonucunu verir. |
+| `Bir sayının yarısını neden ikiye bölerek buluruz?` | Soru bilgisayardaki Qwen modeline iletilir. Bu örnekle model bağlantısını sınayabilirsin. |
+
+**Cihazda çözüm** iki sayılı dört işlemi, belirli yüzde ifadelerini ve basit doğrusal denklemleri Kotlin ile hesaplar. İstersen **Yapay zekâya sor** ile aynı soruyu modele de gönderebilirsin. Model bağlantısı kesilirse belirli boy sıralama sorularında da cihazda çözüm devreye girer.
+
+**Yapay zekâ öğretmeni** her soruyu bağımsız ele alır. Denemelerde açıklamadaki sayılar kayıtlı çözüm ve cevapla karşılaştırılır. Kontrolden geçmeyen açıklamanın yerine kayıtlı çözüm gösterilir. Bu kontrol her akıl yürütme hatasını yakalayamaz. Serbest sorularda sonucu kendin de doğrula. Puanı her zaman uygulamanın cevap anahtarı belirler.
+
+### Windows’ta yerel model kurulumu
+
+1. Bilgisayarda [Ollama](https://ollama.com/download/windows) uygulamasını aç. PowerShell’de aşağıdaki komutlarla modeli indirip listede bulunduğunu kontrol et.
 
    ```powershell
    ollama pull qwen3:1.7b
    ollama list
    ```
 
-2. Android Studio'dan tek bir emülatör başlat ve **Run** ile uygulamayı yükle.
-3. Proje klasöründeki [OgretmeniBaslat.cmd](OgretmeniBaslat.cmd) dosyasına çift tıkla. Betik varsayılan Windows kurulum yollarını kullanır. Ollama'yı kontrol eder, modelin varlığını doğrular, ADB bağlantısını kurar ve uygulamayı açar. Emülatör yeniden başladığında bu adımı tekrarla.
-4. **Kendi sorunu yaz** alanında “12 × 7 kaç eder?” sorusunu dene. İlk yanıt model belleğe yüklenirken gecikebilir.
+2. Android Studio’da emülatörü başlatıp **Run** ile uygulamayı yükle. Tek bir emülatör açıkken proje kökündeki [OgretmeniBaslat.cmd](OgretmeniBaslat.cmd) dosyasına çift tıkla. Bu yardımcı, varsayılan Windows kurulum yollarını kullanır ve ADB ile 11434 numaralı bağlantı noktasını yönlendirir.
+3. Öğretmene açık uçlu bir soru gönder. İlk yanıtta modelin belleğe yüklenmesi biraz sürebilir. Sorun yaşarsan **Düzenle** ile metni koruyabilir veya **Tekrar dene** ile yeniden gönderebilirsin.
 
-### Bağlantı sorunlarını giderme
+Uygulama önce `127.0.0.1:11434` üzerinden ADB yolunu dener. Android Studio emülatöründe gerekirse `10.0.2.2:11434` üzerinden bilgisayara bağlanır. Android 17’de bağlantı kurulamazsa **İzin iste** seçeneği görünebilir. ADB kullanıyorsan emülatör yeniden başladığında yönlendirmeyi tekrar kurman gerekebilir. Fiziksel Android cihazda USB hata ayıklama açıkken ADB yolunu kullan.
 
-Uygulama emülatörün `127.0.0.1:11434` adresine istek gönderir. ADB bu isteği bilgisayardaki Ollama'ya iletir. SDK farklı bir konumdaysa aşağıdaki yolu değiştir. Birden fazla cihaz bağlıysa `-e` yerine `-s emulator-5554` gibi listede gördüğün cihaz kimliğini kullan.
+<details>
+<summary>Öğretmen yanıt vermiyorsa bağlantıyı kontrol et</summary>
 
 ```powershell
 $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
@@ -67,20 +95,38 @@ Invoke-RestMethod http://127.0.0.1:11434/api/tags
 & $adb -e reverse --list
 ```
 
-- Cihaz listesi boşsa emülatörün açılmasını bekle. Durumun `device` olduğunu kontrol et.
-- Model listesi açılmıyorsa Ollama'yı başlat. 11434 portu zaten kullanılıyorsa ikinci bir sunucu başlatmadan önce çalışan servisi kontrol et.
-- Listede `qwen3:1.7b` yoksa indirme komutunu tekrar çalıştır. Yönlendirme listesinde `tcp:11434 tcp:11434` görünmelidir.
-- Çalışma sonunda bağlantıyı kaldırmak için `& $adb -e reverse --remove tcp:11434` komutunu kullan.
+- SDK farklı bir dizindeyse ilk satırı değiştir. Cihaz listesinde emülatörün durumu `device` olmalı.
+- Tek bir fiziksel USB cihazında `-e` yerine `-d` kullan. Birden fazla cihaz bağlıysa `-s` ve listede yazan cihaz kimliğini kullan.
+- Model listesi açılmazsa Ollama’yı başlat. Listede `qwen3:1.7b` yoksa indirme komutunu tekrarla.
+- Yönlendirme listesinde `tcp:11434 tcp:11434` görünmeli. İşin bitince kaldırmak için `& $adb -e reverse --remove tcp:11434` komutunu kullanabilirsin.
 
-**Gizlilik** — Öğretmene yazdığın metin bilgisayardaki Ollama servisine iletilir. Kişisel bilgi paylaşma. Uygulama model yanıtlarını çalışma geçmişine kaydetmez. Bu kurulumda bilgisayarı yerel ağa açman veya bir bulut API anahtarı girmen gerekmez.
+</details>
 
-## Sunumda dene
+## Kaynak kod
 
-1. LGS seçip ilk denemeye gir. İlk soruda 40 doğru yanıttır. Bilerek farklı yanıt seçip çözümü göster.
-2. Altı soruyu tamamla ve sonuç ekranını aç. Yalnız tamamlanan setler kaydedilir.
-3. Sonuç ekranında **Yanlışlarımı çalış** düğmesine dokun. Bir konu seç veya karma tekrar başlat. Doğru yanıtlananlar tekrar tamamlandığında silinir.
-4. Geçmişte set başına doğru, yanlış ve neti göster. Ortalama doğruluk, tekrarlar dahil her oturumun yüzdesinin aritmetik ortalamasıdır.
-5. Tüm setlerden YKS-3 kodunu seçip QR görselini kaydet. Başka bir cihazda aynı uygulama varsa uygun QR okuyucuyla bağlantıyı aç veya YKS-3 kodunu elle gir. Uygulama içinde kamera tarayıcısı yoktur.
+| Dosya | Görevi |
+|---|---|
+| [MainActivity.kt](app/src/main/java/tr/sorupusulasi/MainActivity.kt) | Calisma Fragment, ekran geçişleri, seçimler, favoriler ve grafik |
+| [Banka.kt](app/src/main/java/tr/sorupusulasi/Banka.kt) ve [Yorum.kt](app/src/main/java/tr/sorupusulasi/Yorum.kt) | Soru modeli, soru kalıpları ve akıl yürütme soruları |
+| [Oturum.kt](app/src/main/java/tr/sorupusulasi/Oturum.kt) | Set kodu, net, konu grupları ve günlere göre toplamlar |
+| [Kayit.kt](app/src/main/java/tr/sorupusulasi/Kayit.kt) | SQLite üzerinde tamamlanan turlar ve yanlış soru kimlikleri |
+| [HizliCozum.kt](app/src/main/java/tr/sorupusulasi/HizliCozum.kt) | Regex ile ifadeyi tanıma, BigDecimal ile işlem ve sınırlı sıralama desteği |
+| [Ogretmen.kt](app/src/main/java/tr/sorupusulasi/Ogretmen.kt) | İpuçları, Ollama bağlantısı, yanıt kontrolü ve tekrar deneme |
+| [KodActivity.kt](app/src/main/java/tr/sorupusulasi/KodActivity.kt) | QR görselini kaydetme ve set kodunu paylaşma |
+
+**Veriler.** Sonuçlar ve yanlışlar SQLite’ta, favoriler ve hedefler SharedPreferences içinde cihazda tutulur. Uygulama verilerini silmek bu kayıtları kaldırır. Model APK’ya dahil değildir. Modelden açıklama istediğinde soru bilgisayarındaki Ollama servisine gider. Kişisel bilgi paylaşma.
+
+## Testler
+
+[Kotlin kontrollerini](tests/Kontrol.kt) Kotlin/JVM kurulu bir bilgisayarda proje kökünden çalıştırabilirsin.
+
+```powershell
+$src = "app/src/main/java/tr/sorupusulasi"
+kotlinc "$src/Banka.kt" "$src/Yorum.kt" "$src/Oturum.kt" "$src/HizliCozum.kt" tests/Kontrol.kt -include-runtime -d "$env:TEMP\pusula-test.jar"
+java -jar "$env:TEMP\pusula-test.jar"
+```
+
+Kontroller 30 seti, 180 soruyu, seçenekleri, net hesabını, çevrimdışı çözümleri, karma tekrarı ve haftalık toplamları kapsar. [QR aracı](tests/kodlar.py) sabit QR görsellerini üretip bağlantıları denetler. Hazır QR görselleri depoda bulunduğu için uygulamayı açarken Python gerekmez.
 
 ## Ders ile bağlantısı
 
@@ -93,11 +139,3 @@ Invoke-RestMethod http://127.0.0.1:11434/api/tags
 | 6 | Hesap makinesi, findViewById, tıklama | XML kök görünümü, Button dinleyicileri ve net hesabı |
 | 10 | RoomExample başlangıç ekranı | Activity, XML ve ekran kenar boşlukları. Kayıtlar Android SQLiteOpenHelper ile tutulur. Room kullanılmadı. |
 | 12–13 | Fragment, Intent, QR, görsel kaydetme | Calisma Fragment, KodActivity, PNG kaydı, paylaşım ve set bağlantısı. QR görselleri geliştirme sırasında üretilir. |
-
-Kaynaklar app/src/main/java/tr/sorupusulasi içindedir. Çözüm geçmişi ve yanlış listesi cihazda tutulur. Kaldırma veya uygulama verilerini temizleme kayıtları siler.
-
-## Testler
-
-Kotlin/JVM ile Banka.kt, Oturum.kt, Yorum.kt ve tests/Kontrol.kt dosyalarını birlikte derleyip tr.sorupusulasi.KontrolKt sınıfını çalıştırın. Test, kimlikleri, metin tekrarlarını, seçenek sayılarını, doğru yanıtın seçeneklerde bir kez geçtiğini, örnek netleri, kodları, konu gruplarını, karma tekrarı ve yerel gün sınırlarını denetler. Her çözümün matematiksel doğruluğunu tek başına kanıtlamaz.
-
-tests/kodlar.py geliştirme sırasında OpenCV ile 30 sabit QR dosyası üretir ve her birinin geri okunan adresini doğrular. Sadece set kimliğini paylaşır, öğrencinin sonuçlarını taşımaz.

@@ -27,6 +27,21 @@ open class Sayfa:Activity(){
     }
 }
 class MainActivity:Sayfa(){
+    private var izinSonucu: ((Boolean) -> Unit)? = null
+
+    @android.annotation.TargetApi(37)
+    fun yerelIzin(sonuc: (Boolean) -> Unit) {
+        izinSonucu = sonuc
+        requestPermissions(arrayOf(android.Manifest.permission.ACCESS_LOCAL_NETWORK), 37)
+    }
+
+    override fun onRequestPermissionsResult(kod: Int, izinler: Array<out String>, durum: IntArray) {
+        super.onRequestPermissionsResult(kod, izinler, durum)
+        if (kod == 37) {
+            izinSonucu?.invoke(durum.firstOrNull() == android.content.pm.PackageManager.PERMISSION_GRANTED)
+            izinSonucu = null
+        }
+    }
     override fun onCreate(state:Bundle?){
         super.onCreate(state)
         if(state==null) fragmentManager.beginTransaction().replace(R.id.main,Calisma(),"ders").commit()
@@ -145,6 +160,7 @@ class Calisma:Fragment(){
             "liste"->liste()
             "defter"->defter()
             "gecmis"->gecmis()
+            "favori"->favoriler()
         }
         if(sayfa!="soru" || yanit.size<=indeks) kaydir.post{kaydir.scrollTo(0,0)}
     }
@@ -168,6 +184,9 @@ class Calisma:Fragment(){
         kart.yazi("${10-kalan.size} / 10 set tamamlandı",14,MINT)
         kart.eylem(if(kalan.isEmpty())"Baştan çöz   →" else "Denemeye başla   →",MINT){basla(no)}
         eylem("Öğretmene sor  ·  Kendi sorunu yaz",MOR,BEYAZ){ kendiSorun(context) }
+        val kisayol = grup(yatay = true)
+        kisayol.eylem("★  Favoriler  ·  " + favoriListe().size, "#FFF0CF") { git("favori") }
+        kisayol.eylem("Son 7 gün", "#D9F2ED", YESIL) { git("gecmis") }
         val son=kayit.firstOrNull()
         yazi(if(son==null)"Bugün nereden başlamak istersin?" else "Son çalışma   •   ${son.d} doğru   •   ${son.y} yanlış",16,GRI,true)
         gunlukHedef(kayit)
@@ -233,6 +252,46 @@ class Calisma:Fragment(){
         }
     }
 
+    private fun favoriListe(): List<Soru> {
+        val ids = tercih.getStringSet("favoriler-" + sinav.name, emptySet()).orEmpty()
+        return Banka.getir(sinav).filter { it.id in ids }
+    }
+
+    private fun favoriDegistir(q: Soru): Boolean {
+        val ad = "favoriler-" + sinav.name
+        val ids = tercih.getStringSet(ad, emptySet()).orEmpty().toMutableSet()
+        if (!ids.add(q.id)) ids.remove(q.id)
+        tercih.edit().putStringSet(ad, ids).apply()
+        return q.id in ids
+    }
+
+    private fun favoriler() {
+        val liste = favoriListe()
+        alan.yazi("Favorilerim  ·  " + sinav.name, 23, LAC, true)
+        if (liste.isEmpty()) {
+            alan.yazi("Bir denemede ☆ Favorilere ekle düğmesine dokun. İşaretlediğin soruları buradan tekrar çözebilirsin.", 16, GRI)
+            alan.eylem("Deneme seç", MOR, BEYAZ) { git("liste") }
+            return
+        }
+        fun tur(secim: List<Soru>) {
+            kod = sinav.name + "-Favoriler"
+            sorular = secim
+            yenile()
+        }
+        alan.yazi("Tekrarların günlük hedefine eklenir. Doğru çözsen de yıldızlı soruların burada kalır.", 15, GRI)
+        alan.eylem("Karma tur  ·  " + minOf(6, liste.size) + " soru", MOR, BEYAZ) {
+            tur(liste.shuffled().take(6))
+        }
+        for (q in liste) {
+            val kart = alan.grup(BEYAZ)
+            kart.yazi(q.konu, 15, MOR, true)
+            kart.yazi(q.metin)
+            val alt = kart.grup(yatay = true)
+            alt.eylem("Çöz", MINT) { tur(listOf(q)) }
+            alt.eylem("★  Çıkar", "#FFF0CF") { favoriDegistir(q); ciz() }
+        }
+    }
+
     private fun liste(){
         alan.yazi("Deneme seç",24,LAC,true)
         val biten=db.gecmis(sinav).map{it.kod}.toSet()
@@ -255,6 +314,12 @@ class Calisma:Fragment(){
                 if(yanit.size==indeks){yanit.add(v);ciz()}
             }.apply{gravity=Gravity.START or Gravity.CENTER_VERTICAL;isClickable=cevap==null}
         }
+        val yildiz = alan.eylem("", "#FFF0CF") {}
+        fun isaretle(secili: Boolean) {
+            yildiz.text = if (secili) "★  Favorilerden çıkar" else "☆  Favorilere ekle"
+        }
+        isaretle(favoriListe().any { it.id == q.id })
+        yildiz.setOnClickListener { isaretle(favoriDegistir(q)) }
         if(cevap==null){
             alan.eylem("İpucu al",MINT){
                 android.app.AlertDialog.Builder(alan.context)
@@ -303,6 +368,29 @@ class Calisma:Fragment(){
     private fun gecmis(){
         val liste=db.gecmis(sinav)
         alan.yazi("Çalışma geçmişim",24,LAC,true)
+        val hafta = Oturum.hafta(liste.map { it.zaman to (it.d + it.y) },
+            System.currentTimeMillis(), java.time.ZoneId.systemDefault())
+        val kart = alan.grup(LAC)
+        kart.yazi("Son 7 gün  ·  " + sinav.name, 15, MINT, true)
+        val toplam = hafta.sumOf { it.second }
+        val aktif = hafta.count { it.second > 0 }
+        kart.yazi("$toplam soru   ·   $aktif gün çalışma", 20, BEYAZ, true)
+        val satir = kart.grup(yatay = true)
+        val tavan = maxOf(1, hafta.maxOf { it.second })
+        val gunler = listOf("Pzt","Sal","Çar","Per","Cum","Cmt","Paz")
+        for ((tarih, adet) in hafta) {
+            val sutun = LinearLayout(alan.context).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
+            }
+            satir.addView(sutun, LinearLayout.LayoutParams(0, alan.dp(138), 1f))
+            sutun.yazi(adet.toString(), 13, BEYAZ, true).gravity = Gravity.CENTER
+            val cubuk = View(alan.context)
+            cubuk.kutu(if (adet == 0) "#526689" else MINT, 5)
+            sutun.addView(cubuk, LinearLayout.LayoutParams(alan.dp(17), alan.dp(4 + 62 * adet / tavan)))
+            sutun.yazi(gunler[tarih.dayOfWeek.value - 1], 12, MINT, true).gravity = Gravity.CENTER
+        }
+        kart.yazi("Bugün dahil tamamlanan turlardaki soru sayısı", 13, BEYAZ)
         if(liste.isEmpty()){alan.yazi("İlk denemeni tamamladığında sonuçların burada görünecek.");return}
         val oran=liste.map{100.0*it.d/(it.d+it.y)}.average()
         alan.yazi("Ortalama doğruluk  %%%.0f".format(oran),17,YESIL,true)

@@ -55,6 +55,24 @@ fun main(){
     check(!Oturum.bugun(gece-1, gece, tr))
     check(Oturum.bugun(gece, gece+86399999, tr))
     check(!Oturum.bugun(gece, gece+86400000, tr))
+    val gun = 86400000L
+    val hafta = Oturum.hafta(listOf(gece - 7*gun to 99, gece - 6*gun to 2, gece - 1 to 3,
+        gece to 6, gece + 1 to 4), gece + 1, tr)
+    check(hafta.map { it.second } == listOf(2,0,0,0,0,3,10))
+    check(Oturum.hafta(emptyList(), gece, tr).all { it.second == 0 })
+    for ((soru, sonuc) in listOf("120’nin %25’i kaçtır?" to "30", "200'ün %12,5'i" to "25",
+        "12 × 7 kaç eder?" to "84", "3x + 6 = 21" to "5", "x-3=-9" to "-6",
+        "2,5 + 0,25" to "2,75", "4 - 9" to "-5", "6 ÷ 4" to "1,5", "0x+1=2" to "yok.",
+        "1/3" to "≈ 0,333333", "10 / 0" to "tanımsızdır.", "3 x 8" to "24")) {
+        check(HizliCozum.bul(soru)?.endsWith(sonuc) == true) { soru }
+    }
+    for (metin in listOf("", "Bir sınıfta 20 öğrenci var.", "Ali mi uzun?", "1 + 2 * 3",
+        "4 2+1", "120’nin %25 fazlası kaç?", "2x + 1 = 3x")) check(HizliCozum.bul(metin) == null)
+    check(HizliCozum.siralama("Ali, Ece’den uzun. Ece, Can’dan uzun. En kısa kim? Neden?") == null)
+    check(HizliCozum.siralama("Ali Ece’den uzun. Ece Can’dan uzun. En kısa kim? Neden?")?.endsWith("Can.") == true)
+    check(HizliCozum.siralama("Ayşe Efe’den kısa. Efe Oya’dan kısa. En uzun kim?")?.endsWith("Oya.") == true)
+    check(HizliCozum.siralama("Ali Ece’den uzun. Can Ece’den uzun. En kısa kim?") == null)
+    println("Cihazda cozum, kapsam disi sorular ve haftalik grafik OK")
     println("Konu gruplari, karma tekrar ve gun sinirlari OK")
     println("30 set, 180 soru, secenekler, benzersizlik, kod ve net testleri OK")
 }

@@ -1,5 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
  <uses-permission android:name="android.permission.INTERNET"/>
+ <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK"/>
  <application android:networkSecurityConfig="@xml/yerel_ag" android:label="Soru Pusulası" android:icon="@drawable/pusula" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
   <activity android:name=".KodActivity" android:exported="false"/>
   <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
@@ -8,3 +9,4 @@
   </activity>
  </application>
 </manifest>
+
